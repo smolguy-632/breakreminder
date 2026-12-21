@@ -6,8 +6,10 @@ import java.util.List;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ScaledResolution;
-import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.EntityPlayerSP;
+import net.minecraft.init.SoundEvents;
 import net.minecraft.util.SoundCategory;
+import net.minecraft.util.SoundEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import org.lwjgl.opengl.GL11;
@@ -25,9 +27,9 @@ import org.lwjgl.opengl.GL11;
  */
 public class BreakReminderHandler {
 
-    private static final String DOOR_CLOSE = "block.wooden_door.close";
-    private static final String DOOR_OPEN = "block.wooden_door.open";
-    private static final String EXPLODE = "entity.generic.explode";
+    private static final SoundEvent DOOR_CLOSE = SoundEvents.BLOCK_WOODEN_DOOR_CLOSE;
+    private static final SoundEvent DOOR_OPEN = SoundEvents.BLOCK_WOODEN_DOOR_OPEN;
+    private static final SoundEvent EXPLODE = SoundEvents.ENTITY_GENERIC_EXPLODE;
 
     private long playedMillis = 0L;
     private long lastTickMillis = 0L;
@@ -37,10 +39,10 @@ public class BreakReminderHandler {
 
     private static final class Cue {
         final long atMillis;
-        final String sound;
+        final SoundEvent sound;
         final float volume;
 
-        Cue(long atMillis, String sound, float volume) {
+        Cue(long atMillis, SoundEvent sound, float volume) {
             this.atMillis = atMillis;
             this.sound = sound;
             this.volume = volume;
@@ -104,7 +106,7 @@ public class BreakReminderHandler {
     }
 
     private void play(Minecraft mc, Cue cue) {
-        Entity player = mc.getRenderViewEntity();
+        EntityPlayerSP player = mc.player;
         if (player == null || mc.world == null) {
             return;
         }
@@ -138,7 +140,7 @@ public class BreakReminderHandler {
 
         // message, on top of the dim
         GL11.glEnable(GL11.GL_TEXTURE_2D);
-        net.minecraft.client.gui.FontRenderer font = mc.fontRendererObj;
+        net.minecraft.client.gui.FontRenderer font = mc.fontRenderer;
         if (font != null) {
             String line1 = "TAKE A BREAK";
             String line2 = "You have been looking at the screen for "
