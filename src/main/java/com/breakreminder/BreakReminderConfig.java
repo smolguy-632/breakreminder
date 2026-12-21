@@ -17,7 +17,7 @@ public class BreakReminderConfig {
     @Config.Name("intervalMinutes")
     @Config.Comment({
             "How many minutes of play time between break reminders.",
-            "Counts only while you are actually in a world with no menu open;"
+            "Counts only while you are actually in a world with no menu open;",
             "time spent in the pause/inventory screens does not count."
     })
     @Config.RangeInt(min = 1, max = 240)
