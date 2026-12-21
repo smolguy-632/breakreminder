@@ -1,0 +1,12 @@
+[{
+    "modid": "${modid}",
+    "name": "${modname}",
+    "description": "A screen-time nudger: every N minutes of play it slams a full-screen 'take a break' overlay for a few seconds, with door close/open and an explosion cue so you actually notice it.",
+    "version": "${version}",
+    "logoFile": "assets/breakreminder/icon.png",
+    "mcversion": "${mcversion}",
+    "url": "",
+    "authorList": ["smolguy-632"],
+    "credits": "",
+    "dependencies": []
+}]

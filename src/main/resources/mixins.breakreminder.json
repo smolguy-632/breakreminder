@@ -1,0 +1,15 @@
+{
+  "package": "com.breakreminder.mixin",
+  "refmap": "mixins.breakreminder.refmap.json",
+  "target": "@env(DEFAULT)",
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": [],
+  "client": [
+    "GuiIngameOverlayMixin"
+  ],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
